@@ -57,10 +57,13 @@ TEST_F(FlacDecodeTest, Play16Bps)
 
     for (; it != end;)
     {
-        ASSERT_EQ(total & 0xFF, static_cast<std::uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 16) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ(total & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        const std::size_t left{total & 0xFFFF};
+        const std::size_t right{(~total) & 0xFFFF};
+
+        ASSERT_EQ(left & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((left >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ(right & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((right >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
         ++total;
     }
 
@@ -110,12 +113,15 @@ TEST_F(FlacDecodeTest, Play24Bps)
 
     for (; it != end;)
     {
-        ASSERT_EQ((total >> 0) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 16) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 16) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
-        ASSERT_EQ((total >> 0) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        const std::size_t left{total & 0xFFFFFF};
+        const std::size_t right{(~total) & 0xFFFFFF};
+
+        ASSERT_EQ(left & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((left >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((left >> 16) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ(right & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((right >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ((right >> 16) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
         ++total;
     }
 
