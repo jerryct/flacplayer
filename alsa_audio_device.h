@@ -47,7 +47,8 @@ struct AlsaAudioDevice
     enum class Output
     {
         file,
-        uln2
+        plug,
+        native
     };
 
     AlsaAudioDevice(const Output out);

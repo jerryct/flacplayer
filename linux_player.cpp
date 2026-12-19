@@ -35,7 +35,7 @@ int main(int argc, char* argv[])
         LOG_ERROR("failed to set scheduling parameters: {}", ::strerror(errno));
     }
 
-    ::plac::Stream stream{plac::AlsaAudioDevice::Output::uln2};
+    ::plac::Stream stream{plac::AlsaAudioDevice::Output::plug};
 
     bool first{true};
     while (optind <= (argc - 1))

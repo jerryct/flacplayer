@@ -148,8 +148,11 @@ AlsaAudioDevice::AlsaAudioDevice(const Output out) : handle_{nullptr}, format_{}
     case Output::file:
         name = {"write_file"};
         break;
-    case Output::uln2:
+    case Output::plug:
         name = {"plug_uln2"};
+        break;
+    case Output::native:
+        name = {"uln2"};
         break;
     default:
         ENSURES(false, "unknown output");
