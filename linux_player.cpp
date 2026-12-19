@@ -49,9 +49,10 @@ int main(int argc, char* argv[])
             first = false;
             stream.device_.Init(stream.format_, ::plac::AlsaAudioDevice::LogLevel::non_verbose);
         }
-        if (stream.device_.format_ != stream.format_)
+        const plac::AudioFormat expected_output{24, stream.format_.channels, stream.format_.rate};
+        if (stream.device_.format_ != expected_output)
         {
-            LOG_ERROR("audio format mismatch");
+            LOG_ERROR("audio output format mismatch");
             break;
         }
 

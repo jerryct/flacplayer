@@ -47,7 +47,7 @@ TEST_F(FlacDecodeTest, Play16Bps)
     }
     stream.device_.Drain();
 
-    std::ifstream file("uln2-raw-S16_LE-44100-2.raw", std::ios::binary);
+    std::ifstream file("uln2-raw-S24_3LE-44100-2.raw", std::ios::binary);
     ASSERT_TRUE(file.is_open());
 
     std::istreambuf_iterator<char> it(file);
@@ -60,8 +60,10 @@ TEST_F(FlacDecodeTest, Play16Bps)
         const std::size_t left{total & 0xFFFF};
         const std::size_t right{(~total) & 0xFFFF};
 
+        ASSERT_EQ(0U, static_cast<uint8_t>(*(it++))) << total;
         ASSERT_EQ(left & 0xFF, static_cast<uint8_t>(*(it++))) << total;
         ASSERT_EQ((left >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
+        ASSERT_EQ(0U, static_cast<uint8_t>(*(it++))) << total;
         ASSERT_EQ(right & 0xFF, static_cast<uint8_t>(*(it++))) << total;
         ASSERT_EQ((right >> 8) & 0xFF, static_cast<uint8_t>(*(it++))) << total;
         ++total;
